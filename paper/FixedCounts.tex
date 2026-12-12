@@ -1,0 +1,776 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.05in,centering,headsep=15pt]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,62,101}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true,
+  pdftitle={Stability at fixed occurrence counts in multiset permutations},
+  pdfsubject={Working manuscript for review. Permutation patterns and word enumeration.}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\content}{\operatorname{cont}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\codesite}{\href{https://github.com/jq-Qin/fixed-count-stability}{\texttt{jq-Qin/fixed-count-stability}}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\begin{document}
+\title[Stability at fixed occurrence counts]{\large Stability at fixed occurrence counts\\ in multiset permutations}
+\date{13 December 2026. Working manuscript for review}
+\subjclass[2020]{Primary 05A05, 05A15}
+\keywords{Multiset permutation, pattern occurrence, symmetric function, cluster method}
+\begin{abstract}
+Fix a permutation pattern and count multiset words with exactly $s$ occurrences.
+For consecutive occurrences, symmetry under permutations of the multiplicities
+at a single $s\ge 0$ implies symmetry of the entire distribution. The same
+conclusion holds for any nonzero finitely supported rational weight on the
+count. We show that a weighted symmetry forces the denominators of the
+avoidance series to have a common formal zero. Two constructions with a
+single repeated letter then recover the chain criterion for stability.
+For classical occurrences and each $s>0$, the only $s$-stable patterns have
+length at most two. We determine the shortest counterexamples on the pattern
+alphabet when at most two letters repeat.
+\end{abstract}
+\maketitle
+\markboth{Multiset permutations}{Stability at fixed occurrence counts}
+
+\section{Introduction}\label{sec:intro}
+
+Consider consecutive occurrences of $132$. Among the words of content
+$(1,2,2,3)$, precisely $14243243$ and $24314243$ have three occurrences.
+Their sets of starting positions, indexed from zero, are $\{0,2,5\}$ and
+$\{0,3,5\}$. After interchanging the second and fourth multiplicities, no
+word has three occurrences. Could another prescribed count give a symmetric
+enumeration for this same pattern? We show that no such count exists for
+any consecutive pattern whose full distribution is asymmetric.
+
+Write $[q]=\{1,\ldots,q\}$ and $\N=\{0,1,\ldots\}$. A multiset permutation
+of content $k\in\N^q$ is a word $w$ on $[q]$ in which letter $i$ occurs
+$k_i$ times. We write $\content(w)=k$. An occurrence of $p\in S_m$ consists
+of $m$ increasing positions whose letters are distinct and have relative
+order $p$. In the \emph{classical} setting any such positions are allowed.
+In the \emph{consecutive} setting they must form an interval. For either
+choice let $c_p(w)$ count occurrences. For $s\in\N$ and $f:\N\to\Q$ put
+\[
+ A_{p,s}(k)=\#\{w:\content(w)=k,\ c_p(w)=s\},\qquad
+ A_{p,f}(k)=\sum_{j\ge0} f(j)A_{p,j}(k).
+\]
+We call $p$ \emph{$s$-stable} if $A_{p,s}(k)=A_{p,s}(\sigma k)$ for
+every $q$, $k$ and $\sigma\in S_q$. Stability means $s$-stability for all
+$s\in\N$. Allowing zero multiplicities makes no difference, since deleting
+unused letters preserves relative order.
+
+Chen, Fang and Kitaev \cite[Problem~6.3]{CFK} asked for a classification
+at prescribed counts. Their examples already rule out classical $1$-stability
+for $m\ge3$ and consecutive $2$-stability for certain patterns.
+For consecutive occurrences, Li \cite[Theorems~1.1 and~6.2]{Li} characterized
+full stability by a condition on overlapping copies. Li's discussion on
+p.~11 distinguishes the fixed-count question from that characterization.
+We use the following formulation of the condition.
+
+For $1\le d<m$, place two copies of $p$ at starts $0$ and $d$. A shift
+is \emph{admissible} if the two orders induced on the overlap agree. Each
+copy orders its positions by increasing letter value. We say that $p$
+satisfies the \emph{chain condition} if the transitive closure of these
+orders is a total order at every admissible shift.
+
+For example, the copies of $132$ at starts $0$ and $2$ share one position.
+Both copies have their largest letter above that position in value order.
+The two largest letters can coincide, as in the word $14243$.
+This freedom to tie two positions will be central to the necessity argument.
+
+\begin{theorem}[Consecutive occurrences]\label{thm:consec}
+Fix $p\in S_m$ and a nonzero finitely supported $f:\N\to\Q$.
+The following conditions are equivalent.
+\begin{enumerate}
+\item[\rm (i)] $A_{p,f}$ is invariant under every permutation of the multiplicities.
+\item[\rm (ii)] $p$ is stable.
+\item[\rm (iii)] $p$ satisfies the chain condition.
+\end{enumerate}
+In particular, for any fixed $s\ge0$, $s$-stability is equivalent to stability.
+\end{theorem}
+
+Taking $f$ to be the indicator of any nonempty finite set gives the same
+test. The finite support hypothesis matters. A constant weight gives a
+multinomial coefficient for every pattern. The example $12435$ of
+\cite{Li} satisfies the chain condition despite being nonmonotone.
+
+\begin{theorem}[Classical occurrences]\label{thm:classical}
+Fix $s\ge1$ and $p\in S_m$. Then $p$ is $s$-stable if and only if
+$m\le2$. For $m\ge3$, among witnesses using exactly $m$ distinct letters
+with at most two letters repeated, the minimum word length is
+\begin{equation}\label{eq:min}
+  m-2+\left\lceil 2\sqrt{s+1}\right\rceil+\one_{\{1,4\}}(s).
+\end{equation}
+\end{theorem}
+
+Here a witness is a pair of contents in the same orbit with unequal word
+counts. The restriction in \eqref{eq:min} concerns minimality only. The
+classical avoidance problem ($s=0$) is outside the theorem.
+
+Sections~\ref{sec:cluster}--\ref{sec:bound} prove
+Theorem~\ref{thm:consec} and give an explicit bound on the size of a
+witness. Section~\ref{sec:classical} proves Theorem~\ref{thm:classical}
+by counting words near the maximum number of subsequences.
+Section~\ref{sec:lean} explains a second proof of classical instability
+used in the accompanying Lean formalization.
+
+\section{From overlapping windows to a reciprocal series}\label{sec:cluster}
+
+The case $m=1$ is immediate, since every position is an occurrence.
+Throughout the consecutive argument suppose $m\ge2$. A window starting at
+$i$ consists of positions $i,\ldots,i+m-1$. Elizalde and Noy \cite[Definition~2.2]{EN}
+define chain patterns using all clusters. We recall Li's two-window
+test \cite{Li} and explain how to realize a prescribed equality.
+
+\begin{lemma}\label{lem:gaps}
+At an admissible shift, list the common positions in increasing value order.
+They divide each copy into gaps, including the two exterior gaps. The union
+is a chain exactly when no gap contains private positions of both copies.
+If two private positions from opposite copies lie in one gap, there is a
+realization in which these two positions are equal and all other values
+occur once.
+\end{lemma}
+\begin{proof}
+Within each gap we may interleave the two ordered lists of private positions
+arbitrarily. This also proves that agreement on the overlap suffices for
+realizability. To tie a prescribed pair, place the respective predecessors
+first, then the pair at one level, then the respective successors. Use distinct
+levels everywhere else. Numbering the levels in order gives the required
+word. If every gap has at most one nonempty list, the total order is forced.
+\end{proof}
+
+A \emph{cluster} is a word together with a nonempty set $T$ of marked
+occurrence starts such that the windows cover the word and consecutive
+marked starts differ by less than $m$. Other occurrences may be unmarked.
+
+\begin{lemma}[Chain reduction {\cite{Li}}]\label{lem:chain}
+If $p$ satisfies the chain condition, the marked comparisons of every
+cluster force a total order.
+\end{lemma}
+\begin{proof}
+Induct on the number of marks. For one or two marks the assertion is
+immediate. Deleting either end window, and trimming positions left uncovered,
+gives a chain by induction. Only positions exclusive to opposite end windows
+could still be incomparable. If the end windows intersect, their union is
+a chain by hypothesis.
+
+Otherwise the interior windows form a nonempty chain $B$. Consider a
+position exclusive to the first window. In the chain obtained by deleting
+the last window, this position lies in a gap of $B$. Every existing boundary
+of that gap is in the first window. Indeed, take the first-window position
+in the gap nearest to the boundary. The two positions form a cover, hence
+their comparison comes directly from a marked window, necessarily the first.
+The same holds at the other end. If two positions exclusive to opposite
+ends lay in the same gap, an existing boundary would belong to both disjoint
+windows. Positions in different gaps are comparable through $B$.
+\end{proof}
+
+Write $X=(x_1,\ldots,x_q)$, $x^w=\prod_i x_{w_i}$ and let $e_r$ be the
+elementary symmetric polynomial of degree $r$. Put
+\begin{equation}\label{eq:cluster}
+ C(t,X)=\sum_{(w,T)\ \mathrm{cluster}}(t-1)^{|T|}x^w,
+ \qquad D(t,X)=1-e_1(X)-C(t,X).
+\end{equation}
+The Goulden--Jackson marking argument \cite{GJ} gives
+\begin{equation}\label{eq:recip}
+ F(t,X)=\sum_{w\in[q]^*} t^{c_p(w)}x^w=\frac{1}{D(t,X)}.
+\end{equation}
+Indeed, optional marks on each occurrence give a factor $1+(t-1)=t$.
+A marked word decomposes uniquely, from left to right, into uncovered
+letters and maximal connected components of marked windows. These components
+are precisely the clusters. Summing over sequences of such pieces gives
+\eqref{eq:recip}, with the empty word contributing one.
+
+For a fixed realizable set of marked starts spanning $n$ positions,
+Lemma~\ref{lem:chain} forces all letters to be distinct and determines
+their relative order. Summing $x^w$ therefore gives $e_n(X)$, including
+zero when $n>q$. This proves (iii)$\Rightarrow$(ii) of
+Theorem~\ref{thm:consec}. The implication (ii)$\Rightarrow$(i) is
+immediate by linearity. We turn to the converse.
+
+\section{A common zero forced by one weighted count}\label{sec:root}
+
+Put $D_j=[t^j]D$, $F_j=[t^j]F$ and $s=\max\supp f$. Then
+$G=\sum_{j=0}^s f(j)F_j$ has coefficient $A_{p,f}(k)$ at $X^k$.
+Coefficient extraction is well defined since each fixed word length
+contributes a polynomial in $t$. Distinguish any one variable $x$, write
+$Y$ for the remaining variables, and set
+\[
+ R=\Q[x][[Y]]\ \subseteq\ A=\Q[[x,Y]], \qquad S=\Q[[Y]].
+\]
+A prime on a series denotes any permutation of the original alphabet
+variables, applied before distinguishing $x$.
+
+\begin{lemma}\label{lem:root}
+For $q\ge m$, every $D_j$ and $D'_j$ belongs to $R$.
+There is a unique $\xi\in S$ with constant term one and $D_0(\xi,Y)=0$.
+Moreover
+\begin{equation}\label{eq:first}
+ D_1(\xi,Y)=-e_{m-1}(Y)+\text{terms of total degree at least }m.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In any cluster select an inclusion-minimal subcover of the marked windows.
+No position belongs to three retained windows. If three meet, the two
+outer intervals cover the middle one, contradicting minimality. Each retained
+window uses at most one copy of the distinguished letter and at least $m-1$
+other letters. Thus a cluster monomial $x^aY^\beta$ satisfies
+\begin{equation}\label{eq:cover}
+ a\le\#\{\text{retained windows}\}\le \frac{2|\beta|}{m-1}.
+\end{equation}
+The estimate holds for every choice of distinguished letter. This proves
+the assertion about $R$ and gives $D_0(x,0)=1-x$. In $D_0(\xi,Y)=0$
+the homogeneous component of $\xi$ of degree $r>0$ enters at degree $r$
+only through $-x$. Each component is therefore uniquely determined by
+earlier ones, which constructs the root.
+
+A cluster with one mark contributes to $-e_m(X)$ in $D_1$. A cluster with
+at least two marks uses at least $m$ other letters, counted with multiplicity.
+Indeed, the first window uses at least $m-1$. If equality holds and the
+next shift is at least two, the appended letters are distinct and include
+another letter different from $x$. At shift one, using only $m-1$ others
+would require the two private positions to be equal. Agreement at shift
+one forces all adjacent comparisons of $p$ to have the same sign, so the
+union of these two windows is strictly monotone. This excludes equality.
+Substituting $\xi$ into $-e_m(X)=-xe_{m-1}(Y)-e_m(Y)$ now gives
+\eqref{eq:first}.
+\end{proof}
+
+The root has a nonzero constant term. Substitution at $\xi$ defines a
+ring homomorphism $\varphi:R\to S$ because each coefficient in $Y$ is a
+polynomial in $x$. The series $F_j$ may belong only to $A$. We therefore
+clear denominators before applying $\varphi$.
+
+\begin{proposition}[Transfer of symmetry]\label{prop:transfer}
+Suppose $q\ge m$ and $G=G'$. For every distinguished variable $x$ the
+root from Lemma~\ref{lem:root} satisfies $D'_0(\xi,Y)=0$.
+\end{proposition}
+\begin{proof}
+Define $P_0=1$ and recursively set
+\begin{equation}\label{eq:scaled}
+ P_{n+1}=-\sum_{i=0}^n D_{i+1}P_{n-i}D_0^i.
+\end{equation}
+All $P_j$ lie in $R$. Comparing coefficients of $t$ in $DF=1$ gives
+$D_0F_0=1$ and $D_0F_{n+1}=-\sum_{i=0}^nD_{i+1}F_{n-i}$. Multiplying
+the latter by $D_0^{n+1}$ and using induction gives
+$P_j=D_0^{j+1}F_j$ in $A$. Only $i=0$ survives in \eqref{eq:scaled}
+after substitution, so $\varphi(P_j)=(-\varphi(D_1))^j$. Consequently
+\begin{equation}\label{eq:weighted}
+ H=\sum_{j=0}^s f(j)P_jD_0^{s-j}=D_0^{s+1}G,\qquad
+ \varphi(H)=f(s)(-\varphi(D_1))^s\ne0.
+\end{equation}
+The last inequality follows from \eqref{eq:first} and $q-1\ge m-1$.
+For $s=0$ the zeroth power equals one. Now put
+\begin{equation}\label{eq:cross}
+ J=H(D'_0)^{s+1}-H'D_0^{s+1}=(D_0D'_0)^{s+1}(G-G').
+\end{equation}
+The first expression belongs to $R$, and the second vanishes in $A$ by
+hypothesis. Since $R$ embeds in $A$, applying $\varphi$ to the first
+gives $\varphi(H)\varphi(D'_0)^{s+1}=0$. The ring $S$ is an integral
+domain, proving the claim.
+\end{proof}
+
+\section{Two obstructions to a common zero}\label{sec:obstruct}
+
+Suppose the chain condition fails. In particular $m\ge3$. We will exhibit
+a choice of $q$, a permutation of variables and a letter $x$ for which
+$\varphi(D'_0)\ne0$. A word has \emph{one double} if exactly one letter
+occurs twice and every other letter present occurs once. Our constructions
+use words of this kind. At $t=0$ each cluster contributes a sign
+$(-1)^{|T|}$ to $C(0,X)$. The two endpoint starts must always be marked.
+
+\subsection{An interior extreme}\label{sec:interior}
+Suppose that at least one of the values $1,m$ occurs in the interior of $p$.
+
+\begin{lemma}\label{lem:short}
+There exists a word with one double, of length strictly between $m$ and
+$2m$, with occurrences at the two endpoints and none in between.
+\end{lemma}
+\begin{proof}
+At shift $m-1$ the copies of the chosen extreme lie on the same side,
+in value order, of the only common position. Lemma~\ref{lem:gaps}
+allows us to tie them. Their distance in the word is $m-1$.
+Among overlapping endpoint pairs on words with one double whose equal
+positions have distance less than $m$, choose one of least shift $d$.
+
+The two equal positions are private to opposite windows, since no
+occurrence can contain both. Any intervening window of length $m$ contains
+at least one of them. Otherwise one is before that window and the other
+after it, giving distance at least $m+1$. An intervening occurrence would
+contain exactly one. Taking its union with the endpoint window containing
+the other produces a shorter pair retaining both equal positions, a
+contradiction.
+\end{proof}
+
+Let $N$ be the least length satisfying the conclusion of
+Lemma~\ref{lem:short}, with no distance condition on the double.
+For $m<n<2m$, every word with endpoint occurrences has overlapping
+endpoint windows. If $I$ is the set of all intermediate occurrence starts,
+its total signed contribution to $C(0,X)$, apart from the monomial, is
+\begin{equation}\label{eq:short}
+ \sum_{U\subseteq I}(-1)^{2+|U|}
+ =\begin{cases}1& I=\varnothing,\\0& I\ne\varnothing.\end{cases}
+\end{equation}
+Thus at length $N$ at least one choice of doubled rank has positive
+coefficient. Some other choice has coefficient zero. To see this, fix
+one position shared by the two endpoint windows. It is comparable to
+every position in the union, so its rank $r$ in the sorted list of $N$
+letters, with multiplicities, is fixed. It cannot tie with any other
+position. Doubling the $j$th distinct letter would occupy slots $j,j+1$.
+Any $1\le j<N$ with $r\in\{j,j+1\}$ is therefore forbidden.
+
+Take $q=N-1$ and interchange the variables of a possible and an impossible
+doubled rank. Distinguish the former variable $x$. Work modulo the ideal
+$\mathfrak a=(y^2:y\in Y)$ in $R$. Squarefree monomials have equal
+coefficients on sets of the same size by order-preserving relabeling.
+Clusters of length at least $2m$ contain disjoint endpoint windows, which
+use at least $2m-2$ other letters. Only $N-2$ are available modulo
+$\mathfrak a$. Shorter clusters have at most two copies of $x$, since
+their endpoint windows cover the word. By minimality of $N$ and
+\eqref{eq:short} this leaves
+\begin{equation}\label{eq:double}
+ D_0-D'_0\equiv c x^2\prod_{y\in Y}y\pmod{\mathfrak a},\qquad c\ne0.
+\end{equation}
+After substitution the right side is $c\prod_{y\in Y}y$ modulo
+$(y^2:y\in Y)$ in $S$, since $\xi$ has constant term one. Thus $\varphi(D'_0)\ne0$.
+
+\subsection{Opposite extreme endpoints}\label{sec:extreme}
+Suppose now that the endpoints are the two extreme values. Complementing
+the alphabet reverses the content vector and preserves the stability
+question. We may take $p_1=1$ and $p_m=m$. In every cluster the first
+position is the unique minimum and the last is the unique maximum.
+Indeed, the first values of successive marked windows strictly increase,
+as do their last values, and these windows cover the word. Consequently
+$D_0$ has degree at most one in either extreme alphabet variable.
+
+\begin{lemma}\label{lem:bridge}
+Let $h$ be the least admissible shift. If the chain condition fails,
+there is an $N$ with $2m\le N<2m+h$ such that $D_0$ is asymmetric in
+degree $N$ on $N-1$ letters.
+\end{lemma}
+\begin{proof}
+Choose a failing shift $d$. By Lemma~\ref{lem:gaps}, realize these two
+windows with one double. Append windows in steps of $h$, stopping at
+the first $L=d+kh\ge m$. Then $m\le L<m+h$. At each step the last
+$m-h$ letters have the required order by admissibility. Over the rationals
+we may choose the $h$ new values in their prescribed gaps, avoiding all
+previous values. Relabel the distinct values in increasing order at the
+end. The resulting word of length $N=m+L$ still has one double.
+
+Consider \emph{any} word of this length with endpoint occurrences. Two
+actual starts differ by at least $h$, since a smaller positive difference
+would be an admissible shift. Every intermediate start $i$ thus satisfies
+$h\le i\le L-h$, so both $i$ and $L-i$ are less than $m$. The endpoints
+alone are disjoint, but any one intermediate window connects them. For
+the set $I$ of intermediate starts the total signed contribution to
+$C(0,X)$ is therefore
+\begin{equation}\label{eq:bridge}
+ \sum_{\varnothing\ne U\subseteq I}(-1)^{2+|U|}
+ =\begin{cases}-1& I\ne\varnothing,\\0& I=\varnothing.\end{cases}
+\end{equation}
+Our construction has an intermediate start, and its contribution cannot
+cancel. A doubled minimum is impossible in any cluster. Interchanging
+the doubled rank and the minimum therefore changes the coefficient
+in $D_0$.
+\end{proof}
+
+Choose the smallest $q$ on which $D_0$ is asymmetric through degree $N$.
+Then $3\le m\le q\le N-1$, since fewer than $m$ letters permit no
+occurrence. The permutations fixing the first variable together with
+those fixing the last generate $S_q$ (each adjacent transposition fixes
+one of the two). Some permutation fixing an extreme variable $x$ must
+change $D_0$ through degree $N$. Write
+\[
+ D_0=a(Y)-xb(Y),\qquad D'_0=a'(Y)-xb'(Y).
+\]
+Setting $x=0$ deletes one letter from the alphabet. By minimality,
+$a-a'$ vanishes through degree $N$, whereas $b-b'$ has a nonzero term
+of degree at most $N-1$. Multiplication by $\xi$ preserves the first
+nonzero homogeneous term of $b-b'$. Hence $\varphi(D_0-D'_0)\ne0$.
+
+In both cases we have contradicted the conclusion of
+Proposition~\ref{prop:transfer}. This proves (i)$\Rightarrow$(iii)
+and completes the proof of Theorem~\ref{thm:consec}.
+
+\begin{example}\label{ex:bridge}
+For $1324$, the shift $2$ permits the word $132435$. One extension
+followed by relabeling gives $13253647$. The actual starts are $0,2,4$.
+The repeated $3$ persists, and the only connected marking uses all three
+starts. Its sign in $C(0,X)$ is $-1$. This is a coefficient of the
+cluster series before inversion.
+\end{example}
+
+\section{Bounds for consecutive witnesses}\label{sec:bound}
+
+\begin{corollary}\label{cor:bound}
+If $A_{p,f}$ in Theorem~\ref{thm:consec} is asymmetric and
+$s=\max\supp f$, there is a witness on at most $3m-3$ letters at length
+at most
+\begin{equation}\label{eq:length}
+ (4s+3)(m+1)+2s+1.
+\end{equation}
+For avoidance alone a length of at most $3m-2$ suffices.
+\end{corollary}
+\begin{proof}
+Let $\ord$ be the least total degree of a nonzero homogeneous term in
+$S$. Section~\ref{sec:obstruct} gives $q\le 3m-3$ and
+$\delta=\ord\varphi(D'_0)\le 3m-3$. In \eqref{eq:double} the bound is
+$N-2$. In the opposite endpoint case it is $N-1$, with
+$N<2m+h\le3m-1$. In either case $D_0-D'_0$ is already nonzero through
+total degree $N$. Since $F_0=1/D_0$, taking reciprocals preserves the
+first degree of difference and gives the avoidance assertion.
+
+By \eqref{eq:first}, \eqref{eq:weighted} and \eqref{eq:cross},
+\[
+ \ord\varphi(J)=s(m-1)+(s+1)\delta\le (4s+3)(m-1)=B.
+\]
+Substitution cannot lower $Y$-degree. Thus $J$ contains a nonzero monomial
+$x^aY^\beta$ with $b=|\beta|\le B$. From \eqref{eq:scaled}, each product
+in $P_j$ has $j$ factors of the form $D_i$, counting multiplicities.
+Hence each product in $J$ has $2s+1$ factors of the form $D_i$ or $D'_i$.
+By \eqref{eq:cover}, allowing also the term $-x$ in $D_0$, a factor of
+$Y$-degree $v$ contributes at most $1+2v/(m-1)$ to the $x$-degree.
+It follows that
+\[
+ a+b\le 2s+1+\left(1+\frac{2}{m-1}\right)b
+ \le 2s+1+(4s+3)(m+1).
+\]
+Finally $(D_0D'_0)^{s+1}$ has constant term one, so $G-G'$ has the
+same least total degree as $J$ by \eqref{eq:cross}.
+\end{proof}
+
+\section{Classical occurrences and sharp witnesses}\label{sec:classical}
+
+For $m=1$ the count equals the length of the word. For $m=2$ consider
+two adjacent alphabet values $i,i+1$. Reverse the subword formed by these
+two letters in its original slots and exchange their names. This involution
+swaps their multiplicities. Among those slots it preserves the number of
+increasing and decreasing pairs, since it reverses both order and value.
+Comparisons with any other letter are unchanged at each slot. Adjacent
+transpositions generate all content permutations, proving stability for
+both length-two patterns \cite{CFK}.
+
+Now let $m\ge3$ and use exactly $m$ letters. Every occurrence must use them
+all, so it is a literal subsequence of the pattern letters in their prescribed
+order. We may rename the letters in pattern order for this literal matching
+problem. In particular the following counts apply to nonmonotone patterns.
+
+\subsection{Two repeated letters}
+Let $A,B$ occur $a,b$ times respectively, with $a,b\ge2$, all other
+letters occurring once. Take $A$ before $B$ in pattern order. Any word
+with a positive count must have its $m-2$ singleton letters in their
+prescribed order. These letters define $m-1$ gaps, including the two ends.
+For each repeated letter call a copy \emph{usable} if it lies in the gap
+specified by the pattern.
+
+If $A,B$ occupy adjacent pattern positions, both are required in the
+same gap and the count is the number of ordered $AB$ pairs there. If
+their positions are separated, the count is the product of the two
+usable multiplicities. Let $U$ and $V$ denote the numbers of words with
+count $s$ for the adjacent and separated placements, respectively.
+We may compare positions $(1,2)$ and $(1,3)$ by interchanging just two
+multiplicities. Write $P(d)$ for the number of partitions of $d$.
+
+\begin{lemma}\label{lem:deficit}
+Put $d=ab-s$. For $0<d<\min(a,b)$,
+\begin{equation}\label{eq:small}
+ U=P(d),\qquad V=0.
+\end{equation}
+If $2\le a\le b$ and $d=a$, put $r=1+\one_{\{a=b\}}$. Then
+\begin{equation}\label{eq:edge}
+ U=P(a)+r(m-2),\qquad V=r(a+m-2).
+\end{equation}
+These formulas hold for all placements of the indicated type, with either
+order of the multiplicities.
+\end{lemma}
+\begin{proof}
+An unusable copy costs at least $\min(a,b)$ of the $ab$ possible pairs.
+When all copies are usable the separated placement always has count $ab$.
+For the adjacent placement, $d$ counts inversions $BA$. The numbers of
+preceding $B$'s at successive $A$'s form a weakly increasing list in
+$[0,b]$ of length $a$ and sum $d$. Conversely this list recovers the
+gap word. These lists correspond to partitions in an $a$ by $b$ rectangle,
+which contains every partition of $d$ for $d\le\min(a,b)$. This proves
+\eqref{eq:small} and gives the first term of $U$ in \eqref{eq:edge}.
+
+When $d=a\le b$, loss of a usable copy is possible only if exactly one
+$B$ is unusable, or one $A$ when $a=b$. Indeed the maximum after that
+loss is already $ab-a$. All remaining usable pairs must occur. There are
+$r$ choices for the lost letter. In the adjacent case it has $m-2$ outside
+gaps available. In the separated case one such gap contains $a$ copies
+of the other letter and permits $a+1$ insertions in place of one. This
+gives \eqref{eq:edge}. The counts are independent of the specified gap
+indices, and reversal of the gap order and the words within gaps exchanges
+the two orders of the repeated letters.
+\end{proof}
+
+\begin{example}
+For $p=123$ and $s=5$, take $(a,b)=(3,2)$. At content $(3,2,1)$,
+the unique word with five occurrences is $112123$. At $(3,1,2)$
+the count is a product of two integers bounded by three and two,
+respectively, and cannot be five.
+\end{example}
+
+\subsection{The minimum length}
+We first prove the lower bound in \eqref{eq:min}. With no repeated
+letter there is only one content to consider. With one repeated letter,
+the other letters must be in pattern order and exactly $s$ copies of the
+repeated one must be in its prescribed gap. The remaining copies may be
+distributed among the other gaps, independently of the placement. With
+two repeated letters, $ab<s$ gives zero words and $ab=s$ gives exactly
+one, the word in pattern order with both repeated blocks intact.
+Thus any witness in this family needs $ab\ge s+1$.
+
+For a fixed sum $t=a+b$ the largest product is $\lfloor t^2/4\rfloor$.
+It follows that $a+b\ge T=\lceil2\sqrt{s+1}\rceil$. When $s=1$ this
+gives $T=3$, too small for two repeats. When $s=4$ the only possible pair
+of sum five is $\{2,3\}$. Formula~\eqref{eq:edge} gives $U=V=m$ for
+every placement. These are the two extra lower bounds in \eqref{eq:min}.
+
+For the upper bound suppose first that $s\notin\{1,4\}$. Take
+$a=\lfloor T/2\rfloor$, $b=\lceil T/2\rceil$. Now $a\ge2$ and
+\[
+ a(b-1)=\left\lfloor (T-1)^2/4\right\rfloor\le s<ab.
+\]
+Thus $1\le d\le a$. If $d<a$, use \eqref{eq:small}. If $d=a$ and
+$b=a+1$, then $s=a^2$ and $a\ge3$. Replacing $(a,b)$ by $(a-1,b+1)$
+gives deficit $a-2$. If $d=a=b$ and $a\ge5$, replace $(a,b)$ by
+$(a-2,a+2)$, giving deficit $a-4$. Both replacements preserve the sum
+and bring the deficit into the range of \eqref{eq:small}. For $d=a=b$
+and $a=2,3,4$, formula~\eqref{eq:edge} gives $U-V=P(a)-2a$, respectively
+$-2,-3,-3$.
+
+\subsection{The two exceptional targets}
+For $s=1$ use $a=b=2$. In the adjacent case the usable subword and
+the number of ways to place the other letters are
+\[
+\begin{array}{c|cccc}
+\text{usable subword}&AB&ABA&BAB&BABA\\ \hline
+\text{placements}&(m-2)(m-1)&m-2&m-2&1 .
+\end{array}
+\]
+Indeed these are the only subwords with exactly one ordered $AB$ pair.
+For $AB$ the spare $A,B$ may go to any two outside gaps, with an extra
+order if the gaps coincide. Thus $U=m^2-m-1$. In the separated case
+exactly one of each letter is usable. Each spare has $m-1$ insertion
+choices, since the gap of the other letter permits two orders. Sharing
+one of the $m-3$ empty gaps adds one order per gap. Hence
+$V=(m-1)^2+m-3=U-1$.
+
+For $s=4$ take $a=4,b=2$, using placements $(1,2)$ and $(1,3)$.
+With both $B$'s usable in the adjacent case, their numbers of preceding
+$A$'s must be $i,4-i$ for $i=0,1,2$. The remaining $i$ copies of $A$
+go in the $m-1$ gaps after the second $B$, including the remainder of
+its own gap. Their total contribution is
+\[
+ \sum_{i=0}^2\binom{i+m-2}{m-2}=\binom{m+1}{2}.
+\]
+For the separated placement two $A$'s must precede the separating
+singleton. The other two go in $m$ slots after it, since the two $B$'s
+divide one gap into three. This gives the same binomial coefficient.
+With only one usable $B$, all four $A$'s are required. The spare $B$
+has $m-2$ choices in the adjacent case. In the separated case it has
+five slots before the separating singleton and $m-3$ more after the
+usable gap. Thus $V-U=4$. The sums $a+b$ for $s=1,4$ are four and
+six, respectively, attaining \eqref{eq:min}. This completes the proof
+of Theorem~\ref{thm:classical}.
+
+\section{Formalization and finite checks}\label{sec:lean}
+
+\subsection{A descent proof for classical patterns}
+The Lean proof of the negative direction of Theorem~\ref{thm:classical}
+does not need the sharp minimum. It reduces all lengths to three.
+Let $M_s(p;u)$ count distinct arrangements of a multiset $u$ with
+exactly $s$ literal subsequences equal to $p$. Restrict $u$ to the
+letters of the distinct-letter pattern $p$. Write $u+z$ for adjoining
+one copy of $z$ and $u-a$ for removing one copy of $a$.
+
+\begin{lemma}\label{lem:descent}
+If $z$ is a fresh letter and $M_s(zp;\cdot)$ is invariant under permutations
+of its alphabet, then $M_s(p;\cdot)$ is invariant under permutations of
+the alphabet of $p$.
+\end{lemma}
+\begin{proof}
+Partition the words by their first letter to obtain
+\begin{equation}\label{eq:header}
+ M_s(zp;u+z)=M_s(p;u)+
+ \sum_{a\in\supp u}M_s(zp;(u-a)+z).
+\end{equation}
+If the first letter is $z$, it is the only copy and every match starts
+there. Any other first letter cannot participate in a match and can be
+deleted. Each distinct first letter indexes one class. Extend a permutation
+of the alphabet of $p$ by fixing $z$ and compare \eqref{eq:header} for
+the two multisets. The left sides agree and the sums agree termwise
+after reindexing. Cancellation proves the lemma.
+\end{proof}
+
+Repeated descent and simultaneous bijective renaming leave the pattern
+$012$ on $\{0,1,2\}$. For $0<d=ab-s<\min(a,b)$, the word
+\[
+ 0^{a-d}\,1\,0^d\,1^{b-1}\,2
+\]
+has exactly $s$ matches. At content $(a,1,b)$ the count is the product
+of the number of zeros before the unique $1$ and the number of twos
+after it, so it cannot equal $s$. For $r=\lfloor\sqrt{s}\rfloor$ the
+following choices give the required inequalities outside the five
+exceptional targets.
+\[
+\begin{array}{lcc}
+\toprule
+\text{range of }s & a & b\\
+\midrule
+s=r^2,\ r\ge3 & r-1 & r+2\\
+r^2<s<r(r+1)&r&r+1\\
+s=r(r+1),\ r\ge4 & r-1 & r+3\\
+r(r+1)<s<(r+1)^2&r+1&r+1\\
+\bottomrule
+\end{array}
+\]
+For the remaining cases the counts at $(a,b,1)$ and $(a,1,b)$ are
+given below. They also follow from Section~\ref{sec:classical}.
+\[
+\begin{array}{c|ccccc}
+s&1&2&4&6&12\\ \hline
+(a,b)&(2,2)&(2,2)&(4,2)&(3,3)&(4,4)\\
+U&5&4&7&5&7\\
+V&4&6&11&8&10
+\end{array}
+\]
+The formal proof checks the inequalities in these five cases by kernel
+reduction using a duplicate-free enumerator. On the pattern alphabet
+literal matching agrees with relative-order matching, since a match
+must use every letter.
+
+\subsection{What is machine checked}
+The sources and reproduction instructions are available at
+\codesite. The Lean snapshot
+\href{https://github.com/jq-Qin/fixed-count-stability/tree/2cf9b302e1549ba66c680ccd2c9ebc98285c1e7c}{\texttt{2cf9b30}}
+contains the general theorem \texttt{classical\_instability} in the
+namespace \texttt{FixedCounts.Classical}. It quantifies over every list
+of distinct natural numbers of length at least three and every positive
+target. It produces a multiset of pattern letters and a permutation
+fixing all other letters for which the two word counts differ.
+
+For the consecutive case, the checked results include the algebra of
+Proposition~\ref{prop:transfer} given the ring maps, reciprocal equations
+and root hypotheses, the signed sums \eqref{eq:short} and \eqref{eq:bridge}
+under their spacing hypotheses, and the two numerical counts for $132$
+in the introduction. The passage from words to formal series, construction
+of the root and full combinatorial obstructions remain outside the Lean
+proof. The positive results for lengths one and two, the witness bounds
+and the sharp minimum are proved here on paper.
+
+The following guide uses filenames relative to \texttt{FixedCounts/}.
+The declarations in the right column locate the steps of the proof.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Source & Selected declarations\\
+\midrule
+\texttt{Classical.lean} & \texttt{header}, \texttt{from\_triple}\\
+\texttt{Enumeration.lean} & \texttt{ways\_tally}, \texttt{exceptions}\\
+\texttt{Instability.lean} & \texttt{near\_product}, \texttt{classical\_instability}\\
+\texttt{Transfer.lean} & \texttt{transfer}, \texttt{one\_count}\\
+\texttt{Clusters.lean} & \texttt{short\_sign}, \texttt{bridge\_sign}, \texttt{no\_intermediate}\\
+\texttt{Example132.lean} & \texttt{example\_132}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The file \texttt{Audit.lean} prints axiom dependencies for eleven declarations.
+With Lean 4.36.0 and the pinned library revisions, the only axioms reported
+were \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\clearpage
+\subsection{Reproducible finite checks}
+The three Python programs in \texttt{checks/} provide additional finite
+tests. The two-window gap calculation agreed with transitive closure on
+all $34{,}406$ shifts of all $5{,}912$ patterns of lengths two through
+seven. The program also evaluated connected markings on the constructed
+words. Direct enumeration covered ternary words of lengths two through
+seven for $m=2$ and quaternary words of lengths three through eight for
+$m=3$.
+
+A separate prefix automaton compared evaluations of the homogeneous
+parts of $F_j$ at $(1,2,\ldots,q)$ and at each adjacent swap of these
+values. Its state is the longest suffix of the current word that is a
+proper prefix of a possible occurrence. The empty prefix is included.
+Each transition appends one letter of weight $x_i$ and records whether
+an occurrence ends there. The state retains all shorter candidate
+prefixes as suffixes, so overlapping occurrences are counted. Truncating
+the count polynomial after degree $12$ preserves these coefficients
+because adding a letter never decreases the count.
+
+For $0\le j\le12$ let $n_j$ be the first length from $1$ through $72$
+at which any of the tested swaps gives unequal evaluations for $j$.
+Table~\ref{tab:tests} reports three of these lengths and the number of
+indices detected. An unequal evaluation proves that at least one pair
+of contents at that length has different counts. An earlier difference
+may go undetected by this test.
+
+\begin{table}[!ht]
+\caption{Weighted enumeration. A dash indicates no detected difference
+in the tested range.}\label{tab:tests}
+\centering
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Pattern & $q$ & States & $n_0$ & $n_3$ & $n_{12}$ & Indices detected\\
+\midrule
+$132$    &4&6&5&8&30&13\\
+$1324$   &5&10&6&10&36&13\\
+$21435$  &8&70&9&14&49&13\\
+$132546$ &9&126&10&16&54&13\\
+$12435$  &8&70&\textemdash&\textemdash&\textemdash&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A dynamic program for classical subsequences verified the sharp witnesses
+for $205$ pairs $(m,s)$. For $m=3,4,5,6,7$ the largest targets were
+$100,50,30,16,9$, respectively, starting at one in each case. The program
+also tested $166$ ordered placements of multiplicities
+two and three at $s=4$, $3\le m\le8$. Direct enumeration without relabeling
+checked $144$ small pairs $(p,s)$. These tests overlap.
+
+\section*{Disclosure}
+OpenAI Codex was used to select the problem, develop the arguments,
+write the manuscript and implement the checks. This working draft awaits
+independent review. Priority has not been established.
+
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem{CFK}
+S. Chen, H. Fang and S. Kitaev,
+\emph{Stable patterns on permutations of multisets},
+preprint (2026), \href{https://arxiv.org/abs/2602.13566v2}{arXiv:2602.13566v2}.
+
+\bibitem{EN}
+S. Elizalde and M. Noy,
+\emph{Clusters, generating functions and asymptotics for consecutive
+patterns in permutations}, Adv. in Appl. Math. \textbf{49} (2012), 351--374.
+\href{https://doi.org/10.1016/j.aam.2012.08.003}{doi:10.1016/j.aam.2012.08.003}.
+
+\bibitem{GJ}
+I. P. Goulden and D. M. Jackson,
+\emph{An inversion theorem for cluster decompositions of sequences with
+distinguished subsequences}, J. London Math. Soc. (2) \textbf{20} (1979),
+567--576. \href{https://doi.org/10.1112/jlms/s2-20.3.567}{doi:10.1112/jlms/s2-20.3.567}.
+
+\bibitem{Li}
+A. C. Li,
+\emph{Stable consecutive patterns and chain clusters},
+Zenodo, version 1.0 (2026).
+\href{https://doi.org/10.5281/zenodo.22568329}{doi:10.5281/zenodo.22568329}.
+\end{thebibliography}
+\end{document}

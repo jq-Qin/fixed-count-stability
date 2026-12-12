@@ -4,6 +4,19 @@ Lean 4 formalization of results on Problem 6.3 in Chen, Fang and Kitaev,
 [Stable patterns on permutations of multisets](https://arxiv.org/abs/2602.13566v2).
 The pattern has distinct letters. The project is maintained by Jiaqian Qin.
 
+## Manuscript
+
+**[Stability at fixed occurrence counts in multiset permutations](paper/FixedCounts.pdf)**
+is a ten-page working manuscript for review.
+[LaTeX source](paper/FixedCounts.tex) · [Lean-only snapshot](https://github.com/jq-Qin/fixed-count-stability/tree/2cf9b302e1549ba66c680ccd2c9ebc98285c1e7c) · [Finite checks](checks/)
+
+Theorem 1.1 gives the consecutive classification for one prescribed count,
+including avoidance, and for any nonzero finitely supported rational weight.
+Theorem 1.2 treats positive classical counts. Its minimum-length formula requires
+exactly as many distinct letters as the pattern length and at most two
+letters of multiplicity greater than one. Section 7 identifies the
+parts checked by Lean. The manuscript has no author byline pending review.
+
 ## What the kernel checks
 
 The principal theorem is
@@ -63,9 +76,26 @@ axioms, admitted proofs, or native decision oracles in the sources.
 The initial local build used preinstalled dependency checkouts matching
 the pinned revisions, with Lake package path overrides.
 
+### Manuscript and finite tests
+
+From the repository root, compile the self-contained AMS article with
+Tectonic and run the independent Python 3.9+ checks with the standard library.
+
+```sh
+tectonic -X compile paper/FixedCounts.tex
+python checks/verify_classical.py
+python checks/verify_consecutive.py
+python checks/verify_weighted.py
+```
+
+The scripts compare exact integer counts, overlap orders and signed
+markings, and numerical evaluations of word generating functions.
+The last script tests occurrence counts 0 to 12 through word length 72.
+The finite checks supplement the proofs and cannot establish universal symmetry.
+
 ## Provenance
 
 OpenAI Codex was used for problem selection, mathematical reasoning,
-implementation and checks. The project is public for review. Neither the
-formalization nor its mathematical interpretation has received independent
+implementation, manuscript preparation and checks. The project is public for review.
+The formalization and its mathematical interpretation await independent
 peer review. No priority claim is made.
